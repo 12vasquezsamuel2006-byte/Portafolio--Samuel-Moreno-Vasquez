@@ -1,116 +1,386 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root {
+    --color-primary: #ffffff;
+    --color-secondary: #2ecc71;
+    --color-danger: hsl(195, 85%, 38%);
+    --color-dark: #2c3e50;
+    --color-light: #ecf0f1;
+    --space: 20px;
 }
 
 body {
-  background-color: #0f0f0f;
-  color: #fff;
+    background-color: #000000;
+    color: var(--color-primary);
+    border: 5px solid #804beb1e;
+    padding: 5px;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 50px;
+    background: linear-gradient(#3d046888, #000000);
+    color: var(--color-danger);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: relative;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 700;
+    z-index: 1001;
 }
 
 .logo span {
-  color: #6c63ff;
+    color: #a219b764;
+}
+
+/* Botón hamburguesa */
+.btn-menu {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.3s ease;
+}
+
+.hamburger-line {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+/* Animación del menú hamburguesa */
+.btn-menu.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.btn-menu.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.btn-menu.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Menú de navegación */
+.menu {
+    transition: all 0.3s ease;
 }
 
 nav ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
+    list-style: none;
+    display: flex;
+    gap: 20px;
 }
 
 nav a {
-  text-decoration: none;
-  color: #fff;
-  transition: color 0.3s;
+    text-decoration: none;
+    color: #fff;
+    transition: color 0.3s;
+    position: relative;
+    padding: 5px 10px;
 }
 
 nav a:hover {
-  color: #6c63ff;
+    color: #6c63ff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    .btn-menu {
+        display: flex;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: linear-gradient(180deg, #1A2870, #000000);
+        padding-top: 80px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .menu.active {
+        right: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 20px;
+    }
+
+    nav ul li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a {
+        display: block;
+        padding: 15px 10px;
+        font-size: 1.1rem;
+    }
+
+    .hero {
+        padding: 20px 15px;
+        height: auto;
+        min-height: calc(100vh - 70px);
+    }
+
+    .content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .content h2 {
+        font-size: 2rem;
+    }
+
+    .foto {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content h2 {
+        font-size: 1.5rem;
+    }
+
+    .content h3 {
+        font-size: 1rem;
+    }
+
+    .content p {
+        font-size: 0.9rem;
+    }
+
+    header {
+        padding: 10px 15px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+
+/* Overlay para cerrar menú */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.overlay.active {
+    display: block;
 }
 
 .hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #1A2870, #000000);
 }
 
 .content {
-  max-width: 400px;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    color: var(--color-primary);
 }
 
 .content h2 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
 }
 
 .content h3 {
-  color: #6c63ff;
-  margin-bottom: 20px;
+    color: #6c63ff;
+    margin-bottom: 20px;
 }
 
 .content p {
-  margin-bottom: 20px;
-  line-height: 1.5;
+    margin-bottom: 20px;
+    line-height: 1.6;
 }
 
-.btn {
-  display: inline-block;
-  background-color: #6c63ff;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: 0.3s;
+.foto {
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 5px solid #6c63ff;
+    box-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
 }
 
-.btn:hover {
-  background-color: #4e47cc;
+.section {
+    background: linear-gradient(#1A2870, #2c3e50);
+    color: var(--color-primary);
+    border-radius: 25px;
+    text-align: left;
+    padding: 20px;
+    margin: 20px 0;
 }
 
-.profile-pic {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(135deg, #6c63ff, #4e47cc);
+.accordion {
+    cursor: pointer;
+    padding: 15px;
+    background: rgba(108, 99, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 20px;
 }
 
-.profile-pic img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #0d3732;
+.accordion summary {
+    font-weight: 600;
+    font-size: 1.1rem;
+    list-style: none;
+    cursor: pointer;
+    padding: 5px;
 }
 
-@keyframes zoomIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.accordion summary::-webkit-details-marker {
+    display: none;
 }
 
-.elemento {
-  animation-name: zoomIn;
-  animation-duration: 0.8s;
-  animation-fill-mode: forwards;
+.experiencia-item {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 15px;
+    border-left: 4px solid #6c63ff;
+    transition: all 0.3s ease;
+}
+
+.experiencia-item:hover {
+    background: rgba(108, 99, 255, 0.2);
+    transform: translateX(10px);
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+}
+
+.experiencia-item h4 {
+    color: #6c63ff;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.experiencia-item p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: #ecf0f1;
+    text-align: justify;
+}
+
+.accordion p {
+    margin-top: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.accordion p:hover {
+    color: #7c36a2;
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
+
+/* Sección de contacto */
+.contacto-section {
+    background: linear-gradient(135deg, #1A2870, #2c3e50);
+    border-radius: 25px;
+    padding: 40px 20px;
+    margin: 40px auto;
+    max-width: 600px;
+    text-align: center;
+}
+
+.contacto-section h2 {
+    color: #6c63ff;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #6c63ff, #4e47cc);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(108, 99, 255, 0.6);
+    background: linear-gradient(135deg, #4e47cc, #6c63ff);
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}
+
+@media (max-width: 480px) {
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+
+    .contacto-section h2 {
+        font-size: 1.5rem;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(#000000, #1A2870);
+    margin-top: 40px;
 }
